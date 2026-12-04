@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaps Academy - Learning Portal</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      color: #222;
+    }
+
+    header {
+      background: #242424;
+      color: white;
+      padding: 20px 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    header h1 {
+      font-size: 24px;
+    }
+
+    header span {
+      color: #f4a261;
+    }
+
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 72px);
+    }
+
+    nav {
+      width: 260px;
+      background: white;
+      padding: 25px 15px;
+      border-right: 1px solid #e3e3e3;
+      flex-shrink: 0;
+    }
+
+    nav h3 {
+      margin: 5px 10px 18px;
+      color: #777;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-link {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 8px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #333;
+      font-size: 15px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-link:hover {
+      background: #f8eee7;
+    }
+
+    .nav-link.active {
+      background: #f4e2d6;
+      color: #914b26;
+      font-weight: bold;
+    }
+
+    main {
+      flex: 1;
+      padding: 35px;
+      min-width: 0;
+    }
+
+    .welcome {
+      margin-bottom: 30px;
+    }
+
+    .welcome h2 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .course-card {
+      background: white;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 24px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px #00000012;
+    }
+
+    .course-card .icon {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .course-card h3 {
+      margin-bottom: 10px;
+      font-size: 19px;
+    }
+
+    .course-card p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .course-card button,
+    .primary-button {
+      background: #a85d35;
+      color: white;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .course-card button:hover,
+    .primary-button:hover {
+      background: #874525;
+    }
+
+    .course-content {
+      display: none;
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      border: 1px solid #e5e5e5;
+    }
+
+    .course-content.active {
+      display: block;
+    }
+
+    .back-button {
+      border: none;
+      background: transparent;
+      color: #a85d35;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 25px;
+    }
+
+    .course-content h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .course-content>p {
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .section-heading {
+      font-size: 19px;
+      margin: 25px 0 15px;
+    }
+
+    .lesson-list {
+      list-style: none;
+    }
+
+    .lesson-list li {
+      padding: 15px;
+      border: 1px solid #e7e7e7;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lesson-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f4e2d6;
+      color: #914b26;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: bold;
+    }
+
+    .lesson-list strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .lesson-list small {
+      color: #777;
+    }
+
+    .framework-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .framework-item {
+      padding: 18px;
+      background: #f8f5f2;
+      border-radius: 8px;
+    }
+
+    .framework-item strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #914b26;
+    }
+
+    .framework-item p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #555;
+    }
+
+    .empty-message {
+      color: #777;
+      padding: 20px 0;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      color: #777;
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 18px;
+      }
+
+      .layout {
+        flex-direction: column;
+      }
+
+      nav {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #e3e3e3;
+        padding: 15px;
+      }
+
+      nav h3 {
+        margin-bottom: 10px;
+      }
+
+      .nav-link {
+        margin-bottom: 5px;
+      }
+
+      main {
+        padding: 22px 16px;
+      }
+
+      .welcome h2 {
+        font-size: 25px;
+      }
+
+      .course-content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>VAPS<span>Academy</span></h1>
+    <div>Learning Portal</div>
+  </header>
+
+  <div class="layout">
+
+    <main>
+      <section id="home-page">
+        <div class="welcome">
+          <h2>Explore Your Courses</h2>
+          <p>
+            Learn how to work with Claude and develop practical AI skills.
+            Select a course to view its learning content.
+          </p>
+        </div>
+
+        <div class="course-grid">
+          <article class="course-card" data-open="claude101">
+            <div class="icon">📘</div>
+            <h3>Claude 101</h3>
+            <p>
+              An introduction to Claude and its practical applications
+              for everyday work and learning.
+            </p>
+            <a href="https://anthropic.skilljar.com/claude-101" target="_blank" rel="noopener noreferrer"
+              class="course-button"> Open Course →</a>
+          </article>
+
+          <article class="course-card" data-open="ai-fluency">
+            <div class="icon">🧠</div>
+            <h3>AI Fluency: Framework and Foundations</h3>
+            <p>
+              Explore the foundations of AI fluency and the 4D framework
+              for working with AI.
+            </p>
+            <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations" target="_blank"
+              rel="noopener noreferrer" class="course-button"> Open Course →</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="claude101-page" class="course-content">
+        <button class="back-button" data-page="home">
+          ← Back to all courses
+        </button>
+
+        <h2>Claude 101</h2>
+        <p>
+          Learn the basics of Claude and explore how to use it as an
+          AI assistant for writing, analysis, problem-solving, and
+          everyday tasks.
+        </p>
+
+        <h3 class="section-heading">Course Overview</h3>
+        <ul class="lesson-list">
+          <li>
+            <span class="lesson-number">1</span>
+            <div>
+              <strong>Introduction to Claude</strong>
+              <small>Understand Claude and its capabilities.</small>
+            </div>
+          </li>
+          <li>
+            <span class="lesson-number">2</span>
+            <div>
+              <strong>Working with Prompts</strong>
+              <small>Learn to give clear instructions and context.</small>
+            </div>
+          </li>
+          <li>
+            <span class="lesson-number">3</span>
+            <div>
+              <strong>Practical Applications</strong>
+              <small>Explore writing, analysis, and productivity tasks.</small>
+            </div>
+          </li>
+          <li>
+            <span class="lesson-number">4</span>
+            <div>
+              <strong>Responsible AI Use</strong>
+              <small>Review outputs and verify important information.</small>
+            </div>
+          </li>
+        </ul>
+
+        <p class="empty-message">
+          This is a sample course outline. Connect the lessons to the
+          actual course materials to enable lesson playback.
+        </p>
+
+         <a href="https://anthropic.skilljar.com/claude-101" target="_blank"
+              rel="noopener noreferrer" class="course-button"> Open Course →</a>
+          </article>
+
+        <button class="primary-button" data-page="ai-fluency">
+          Next Course: AI Fluency →
+        </button>
+      </section>
+
+      <section id="ai-fluency-page" class="course-content">
+        <button class="back-button" data-page="home">
+          ← Back to all courses
+        </button>
+
+        <h2>AI Fluency: Framework and Foundations</h2>
+        <p>
+          Explore how to work effectively with AI systems, develop
+          practical AI skills, and understand the 4D AI Fluency framework.
+        </p>
+
+        <h3 class="section-heading">The 4D Framework</h3>
+
+        <div class="framework-grid">
+          <div class="framework-item">
+            <strong>1. Delegation</strong>
+            <p>Decide which tasks to assign to AI and which require human judgment.</p>
+          </div>
+
+          <div class="framework-item">
+            <strong>2. Description</strong>
+            <p>Communicate goals, context, and requirements clearly.</p>
+          </div>
+
+          <div class="framework-item">
+            <strong>3. Discernment</strong>
+            <p>Evaluate AI-generated results and identify limitations.</p>
+          </div>
+
+          <div class="framework-item">
+            <strong>4. Diligence</strong>
+            <p>Use AI responsibly and consider the impact of your decisions.</p>
+          </div>
+        </div>
+
+        <h3 class="section-heading">Course Overview</h3>
+        <ul class="lesson-list">
+          <li>
+            <span class="lesson-number">1</span>
+            <div>
+              <strong>AI Fluency Foundations</strong>
+              <small>Understand the fundamentals of working with AI.</small>
+            </div>
+          </li>
+          <li>
+            <span class="lesson-number">2</span>
+            <div>
+              <strong>Understanding the 4D Framework</strong>
+              <small>Explore the four dimensions of AI fluency.</small>
+            </div>
+          </li>
+          <li>
+            <span class="lesson-number">3</span>
+            <div>
+              <strong>Applying AI Skills</strong>
+              <small>Use the framework in practical scenarios.</small>
+            </div>
+          </li>
+          <li>
+            <span class="lesson-number">4</span>
+            <div>
+              <strong>Responsible Collaboration</strong>
+              <small>Combine AI assistance with human judgment.</small>
+            </div>
+          </li>
+        </ul>
+
+        <p class="empty-message">
+          This is a sample course outline. Replace it with the official
+          lessons and materials when available.
+        </p>
+
+         <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations" target="_blank"
+              rel="noopener noreferrer" class="course-button"> Open Course →</a>
+          </article>
+
+        <button class="primary-button" data-page="claude101">
+          ← Previous Course: Claude 101
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    VAPS Academy Learning Portal
+  </footer>
+
+  <script>
+    const navigationButtons = document.querySelectorAll("[data-page]");
+    const courseCards = document.querySelectorAll("[data-open]");
+
+    const pages = {
+      home: document.getElementById("home-page"),
+      claude101: document.getElementById("claude101-page"),
+      "ai-fluency": document.getElementById("ai-fluency-page")
+    };
+
+    function showPage(pageName) {
+      if (!pages[pageName]) return;
+
+      Object.values(pages).forEach(page => {
+        page.style.display = "none";
+
+        if (page.classList.contains("course-content")) {
+          page.classList.remove("active");
+        }
+      });
+
+      const selectedPage = pages[pageName];
+      selectedPage.style.display = "block";
+
+      if (selectedPage.classList.contains("course-content")) {
+        selectedPage.classList.add("active");
+      }
+
+      document.querySelectorAll(".nav-link").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.page === pageName
+        );
+      });
+
+      window.location.hash = pageName;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navigationButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+      });
+    });
+
+    courseCards.forEach(card => {
+      const openCourse = () => showPage(card.dataset.open);
+
+      card.addEventListener("click", openCourse);
+
+      card.querySelector("button").addEventListener("click", event => {
+        event.stopPropagation();
+        openCourse();
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const requestedPage = window.location.hash.slice(1);
+      showPage(pages[requestedPage] ? requestedPage : "home");
+    });
+
+    const initialPage = window.location.hash.slice(1);
+    showPage(pages[initialPage] ? initialPage : "home");
+  </script>
+</body>
+
+</html>
